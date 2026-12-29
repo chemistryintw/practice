@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>即時讀卡測試</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@600;700&display=swap"><style>
+/* 沿用家教三端樣稿的柔和立體：淡灰藍底、白卡片，藍色少量，紅黃保持鮮明 */
+:root{color-scheme:light dark;--bg:light-dark(#e4e8f0,#0a0d14);--shell:light-dark(#f0f3f9,#121622);--card:light-dark(#fff,#1d2333);--soft:light-dark(#eaeef7,#28304a);--ink:light-dark(#141a2e,#eef0f8);--mut:light-dark(#59607a,#a3abc6);--line:light-dark(#d3d9ec,#343b54);--pri:light-dark(#4a68a8,#4c68a6);--link:light-dark(#3f5c9c,#aabce6);--red:light-dark(#d1202a,#ff7a7a);--yel:#ffd23f;--sh:0 1px 2px light-dark(#22335a14,#0000),0 8px 24px light-dark(#22335a17,#0006);--num:Outfit,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}h1{font-size:25px;font-weight:900;line-height:1.25}h2{font-size:19px;font-weight:900}h3{font-size:18px;font-weight:900;line-height:1.4}
+button,.btn{font:inherit;color:inherit;cursor:pointer;min-height:46px;border:0;border-radius:14px;padding:9px 16px;background:var(--soft);font-weight:700;text-align:center}
+button:active,.btn:active{translate:0 1px}button:disabled{opacity:.5;cursor:default}
+:focus-visible,.btn:focus-within{outline:3px solid var(--link);outline-offset:2px}
+.pri{background:var(--pri);color:#fff;box-shadow:inset 0 1px 0 #fff3,0 5px 14px light-dark(#4a68a83d,#0005)}.go{min-height:62px;font-size:19px;display:grid;place-content:center}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.mut{color:var(--mut);font-size:14.5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.top{max-width:1240px;margin:auto;padding:18px 16px 12px;display:grid;gap:10px}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:16px;padding:4px}.sw button{background:none}.sw button[aria-pressed=true]{background:var(--card);color:var(--link);box-shadow:var(--sh)}
+.sw i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:5px;vertical-align:2px}
+main{max-width:1240px;margin:auto;padding:0 16px 28px;display:grid;gap:24px}
+main section{display:none}main section.on{display:block}main h2.k{display:none}
+.scr{background:var(--shell);border-radius:32px;box-shadow:0 12px 40px light-dark(#22335a24,#0008);height:max(560px,calc(100dvh - 200px));max-width:460px;margin:auto;overflow:hidden auto}
+@media(min-width:1040px){.sw{display:none}main{grid-template-columns:repeat(3,minmax(0,1fr))}main section{display:block}main h2.k{display:block;text-align:center;margin-bottom:10px}.scr{height:max(620px,calc(100dvh - 190px));max-height:860px}}
+.hd{padding:20px 18px 4px}.hd button{background:var(--card);box-shadow:var(--sh);margin-bottom:12px}
+.pt{padding:12px 16px 24px;display:grid;gap:14px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:18px;display:grid;gap:12px}
+.yel{background:linear-gradient(160deg,#ffe069,#ffc91f);color:#141a2e}.yel .mut{color:#4a4020}
+.tag{border-radius:8px;padding:2px 9px;font-weight:700;font-size:14px;white-space:nowrap;background:var(--soft)}.tag.w{background:var(--yel);color:#141a2e}.tag.r{background:none;color:var(--red);box-shadow:inset 0 0 0 2px}.tag.b{background:var(--pri);color:#fff}
+.big{font:700 58px/1.1 var(--num);letter-spacing:-.01em}.big small{font:700 20px var(--num);margin-left:6px;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.g>*{border-radius:13px;min-height:58px;padding:4px;display:grid;place-content:center;text-align:center;line-height:1.2;background:var(--soft);font-weight:700}.g small{font-size:13px;font-weight:500;color:var(--mut)}
+.g .x{background:none;box-shadow:inset 0 0 0 2.5px var(--red);color:var(--red)}.g .f{background:var(--pri);color:#fff}.g .f small{color:#fff}.g .u{background:var(--yel);color:#141a2e}.g .u small{color:#4a4020}
+.op{display:grid;gap:8px}.op>*{border-radius:14px;padding:10px 14px;text-align:start;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--line);background:none;min-height:48px}.op button{box-shadow:inset 0 0 0 1.5px var(--pri)}
+.op .x{box-shadow:inset 0 0 0 2.5px var(--red);color:var(--red);font-weight:700}.op .o{background:var(--pri);color:#fff;font-weight:700;box-shadow:none}
+.pk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pk button{padding:4px}
+.ls li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;gap:3px}.ls li:last-child{border:0;padding-bottom:0}.ls li:first-child{padding-top:0}
+.why{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:4px}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:5px}
+.pv{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--line);max-width:250px;margin:auto}.pv svg,.pv img{display:block;width:100%;height:auto}
+.f4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;color:#141a2e;border-radius:12px;padding:8px;text-align:center}.f4 img{display:block;width:100%;max-width:70px;margin:auto}.f4.w{grid-template-columns:1fr 1fr;gap:12px}.f4.w img{max-width:150px}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.35;font-size:.92em;margin:2px 3px;white-space:nowrap}.fr>span+span{border-top:1.5px solid currentColor}.fr>span{padding:0 4px}.qt{border-collapse:collapse;width:100%;font-size:14.5px;text-align:center}.qt th,.qt td{border:1px solid var(--mut);padding:5px 3px}.qt th{background:var(--soft)}
+.fig{display:block;width:100%;height:auto;background:#fff;border-radius:12px}
+.no{font:700 34px var(--num);letter-spacing:.18em;text-align:center;width:100%;min-height:66px;border:2px solid var(--pri);border-radius:14px;background:var(--card);color:var(--ink)}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}summary::after{content:'▾';margin-left:auto}details[open] summary::after{content:'▴'}
+:root{--dot:light-dark(#4a68a8,#8ba6e4)}.tr{display:block;width:100%;height:auto}.tr text{fill:var(--ink);text-anchor:middle;font-family:var(--num);paint-order:stroke;stroke:var(--card);stroke-width:5px}.tr .d{fill:var(--mut);font-size:13px}.st{display:grid;gap:14px}.st>div{display:grid;gap:5px}.tx{font:inherit;font-size:18px;min-height:52px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--soft);color:var(--ink)}.qr{width:96px;height:96px;border:2px dashed var(--mut);border-radius:10px;display:grid;place-content:center;text-align:center;font-size:13px;color:var(--mut)}
+.sw2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:16px;padding:4px}.sw2 button{background:none}.sw2 [aria-pressed=true]{background:var(--pri);color:#fff}
+.rg{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center}.rg>div{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}.rg select{font:inherit;font-size:17px;font-weight:700;min-height:48px;width:100%;border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--soft);color:var(--ink)}
+.mi{display:grid;gap:8px}.mi>div{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:7px;align-items:center}.mi>div:nth-child(5n):not(:last-child){padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}.mi b{font:700 19px var(--num);text-align:center}.mi button{padding:4px;min-height:48px}.mi [aria-pressed=true]{background:var(--pri);color:#fff}
+.hd .pri{background:var(--pri);box-shadow:inset 0 1px 0 #fff3,0 5px 14px light-dark(#4a68a83d,#0005)}
+.hand{background:var(--yel);color:#141a2e;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;position:sticky;top:0;z-index:2}.hand button{background:#141a2e;color:#fff;min-height:44px}
+.err{color:var(--red);font-weight:700}
+.scr,.sw,main{all:unset}#app{display:block;max-width:620px;margin:0 auto;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}body{background:var(--shell)}.pt>button:not(.pri){background:var(--card);box-shadow:var(--sh)}
+#toast{position:fixed;left:16px;right:16px;top:calc(12px + env(safe-area-inset-top));max-width:560px;margin:auto;background:#141a2e;color:#fff;border-radius:14px;padding:14px 18px;font-weight:700;z-index:30}#toast[hidden]{display:none}
+.ag{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.ag div{background:var(--soft);border-radius:12px;padding:8px 2px;text-align:center;font-weight:900;font-size:20px;line-height:1.3}.ag small{display:block;font-size:13px;font-weight:500;color:var(--mut)}.ag .z{font-size:14px;background:#ffd23f;color:#141a2e}.ag .z small{color:#141a2e}
+#live{position:fixed;inset:0;z-index:20;background:#0a0d14;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom));touch-action:none}
+#lvm{width:calc(100% - 28px);max-width:560px;min-height:92px;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:900;line-height:1.4;padding:10px 16px;border-radius:18px;background:#ffd23f;color:#141a2e;white-space:pre-line}#lvm.ok{background:#3ddc84}
+#lvb{position:relative;width:min(100%,calc((100dvh - 230px)*.8),620px);aspect-ratio:4/5;overflow:hidden;background:#000;flex:none}#lvb video{width:100%;height:100%;object-fit:cover;display:block}#lvb canvas{position:absolute;inset:0;width:100%;height:100%}
+#lvf{display:flex;gap:12px;margin-top:auto;width:calc(100% - 28px);max-width:560px}#lvf button{flex:1;min-height:54px;background:#28304a;color:#fff;font-size:18px}#live.slow [data-l=p]{background:#ffd23f;color:#141a2e}
+</style></head>
+<body><main id="app"></main><div id="toast" role="status" hidden></div><script>// 答案卡版面：所有座標單位為 mm（A5 148 x 210）
+var OMRCard = (function () {
+  var L = {
+    W: 148, H: 210,
+    markers: [[10, 10], [138, 10], [138, 200], [10, 200]], // TL TR BR BL 中心
+    markerSize: 7,
+    bar: { x: 17, y: 8, w: 12, h: 4 },
+    seatX0: 30, seatDx: 6, seatYs: [37.5, 43], seatR: 1.9,
+    qCols: [12, 54, 96], qY0: 59, qPitch: 6.9, qR: 2.1, optDx: 7, optX0: 9,
+    whiteRefs: [],
+    N: 60, OPTS: ['A', 'B', 'C', 'D']
+  };
+  L.spanW = L.markers[1][0] - L.markers[0][0]; L.spanH = L.markers[3][1] - L.markers[0][1];
+  for (var i = 0; i < 20; i += 3) { var y = L.qY0 + i * L.qPitch; L.whiteRefs.push([49, y], [91, y]); }
+  L.whiteRefs.push([118, 37], [126, 43], [110, 40], [100, 47]);
+
+  function qPos(q, k) { // q: 0..59, k: 0..3
+    var col = Math.floor(q / 20), row = q % 20;
+    return [L.qCols[col] + L.optX0 + k * L.optDx, L.qY0 + row * L.qPitch];
+  }
+  function seatPos(c, d) { return [L.seatX0 + d * L.seatDx, L.seatYs[c]]; }
+
+  return { L: L, qPos: qPos, seatPos: seatPos };
+})();
+</script><script>// 讀卡辨識：灰階影像 → 找四角定位塊 → 透視轉換 → 讀圓圈
+var makeReader = function (Card) {
+  var L = Card.L;
+
+  function homography(src, dst) { // 4 組點，src(mm) → dst(px)
+    var A = [], b = [];
+    for (var i = 0; i < 4; i++) {
+      var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1];
+      A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+      A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+    }
+    for (var c = 0; c < 8; c++) {
+      var p = c; for (var r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+      var t = A[c]; A[c] = A[p]; A[p] = t; t = b[c]; b[c] = b[p]; b[p] = t;
+      if (Math.abs(A[c][c]) < 1e-12) return null;
+      for (r = 0; r < 8; r++) if (r !== c) {
+        var f = A[r][c] / A[c][c]; if (!f) continue;
+        for (var k = c; k < 8; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c];
+      }
+    }
+    var h = []; for (c = 0; c < 8; c++) h.push(b[c] / A[c][c]); h.push(1); return h;
+  }
+  function mapPt(h, x, y) { var w = h[6] * x + h[7] * y + 1; return [(h[0] * x + h[1] * y + h[2]) / w, (h[3] * x + h[4] * y + h[5]) / w]; }
+
+  function toGray(data, w, h) { var g = new Uint8Array(w * h); for (var i = 0, j = 0; i < g.length; i++, j += 4) { var r = data[j], gg = data[j + 1], bb = data[j + 2]; g[i] = r < gg ? (r < bb ? r : bb) : (gg < bb ? gg : bb); } return g; }
+
+  function findMarkers(g, w, h) {
+    var W1 = w + 1, I = new Float64Array(W1 * (h + 1));
+    for (var y = 0; y < h; y++) { var s = 0; for (var x = 0; x < w; x++) { s += g[y * w + x]; I[(y + 1) * W1 + x + 1] = I[y * W1 + x + 1] + s; } }
+    var r = Math.max(8, Math.round(Math.max(w, h) / 14)), bin = new Uint8Array(w * h);
+    for (y = 0; y < h; y++) {
+      var y0 = Math.max(0, y - r), y1 = Math.min(h, y + r + 1);
+      for (x = 0; x < w; x++) {
+        var x0 = Math.max(0, x - r), x1 = Math.min(w, x + r + 1);
+        var sum = I[y1 * W1 + x1] - I[y0 * W1 + x1] - I[y1 * W1 + x0] + I[y0 * W1 + x0];
+        var mean = sum / ((y1 - y0) * (x1 - x0));
+        if (g[y * w + x] < mean * 0.72) bin[y * w + x] = 1;
+      }
+    }
+    var lab = new Int32Array(w * h), stack = new Int32Array(w * h), comps = [], id = 0, M = Math.max(w, h);
+    var minS = M * 0.01, maxS = M * 0.15;
+    for (var i = 0; i < w * h; i++) {
+      if (!bin[i] || lab[i]) continue;
+      id++; var sp = 0; stack[sp++] = i; lab[i] = id;
+      var n = 0, sx = 0, sy = 0, mnx = w, mxx = 0, mny = h, mxy = 0;
+      while (sp) {
+        var p = stack[--sp], px = p % w, py = (p - px) / w;
+        n++; sx += px; sy += py;
+        if (px < mnx) mnx = px; if (px > mxx) mxx = px; if (py < mny) mny = py; if (py > mxy) mxy = py;
+        if (px > 0 && bin[p - 1] && !lab[p - 1]) { lab[p - 1] = id; stack[sp++] = p - 1; }
+        if (px < w - 1 && bin[p + 1] && !lab[p + 1]) { lab[p + 1] = id; stack[sp++] = p + 1; }
+        if (py > 0 && bin[p - w] && !lab[p - w]) { lab[p - w] = id; stack[sp++] = p - w; }
+        if (py < h - 1 && bin[p + w] && !lab[p + w]) { lab[p + w] = id; stack[sp++] = p + w; }
+      }
+      var bw = mxx - mnx + 1, bh = mxy - mny + 1;
+      if (bw < minS || bh < minS || bw > maxS || bh > maxS) continue;
+      var asp = bw / bh; if (asp < 0.55 || asp > 1.8) continue;
+      var fill = n / (bw * bh); if (fill < 0.72) continue;
+      comps.push({ x: sx / n, y: sy / n, n: n, fill: fill });
+    }
+    comps.sort(function (a, b) { return b.n - a.n; });
+    return comps.slice(0, 18);
+  }
+
+  function area(q) { var a = 0; for (var i = 0; i < 4; i++) { var p = q[i], n = q[(i + 1) % 4]; a += p.x * n.y - n.x * p.y; } return a / 2; }
+  function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  function sampler(g, w, h, H) {
+    return function (cx, cy, r) { // mm 圓內平均灰階
+      var s = 0, n = 0, st = r / 3;
+      for (var dy = -r; dy <= r + 1e-9; dy += st) for (var dx = -r; dx <= r + 1e-9; dx += st) {
+        if (dx * dx + dy * dy > r * r + 1e-9) continue;
+        var p = mapPt(H, cx + dx, cy + dy), x = Math.round(p[0]), y = Math.round(p[1]);
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        s += g[y * w + x]; n++;
+      }
+      return n ? s / n : 255;
+    };
+  }
+
+  function locate(g, w, h) {
+    var c = findMarkers(g, w, h);
+    if (c.length < 4) return { ok: false, reason: '找不到四個角的黑色方塊' };
+    var quads = [], R1 = L.spanH / L.spanW, first = null;
+    for (var a = 0; a < c.length; a++) for (var b = a + 1; b < c.length; b++) for (var d = b + 1; d < c.length; d++) for (var e = d + 1; e < c.length; e++) {
+      var pts = [c[a], c[b], c[d], c[e]];
+      var ns = pts.map(function (p) { return p.n; });
+      if (Math.max.apply(null, ns) / Math.min.apply(null, ns) > 3.5) continue;
+      var cx = 0, cy = 0; pts.forEach(function (p) { cx += p.x / 4; cy += p.y / 4; });
+      pts.sort(function (p, q) { return Math.atan2(p.y - cy, p.x - cx) - Math.atan2(q.y - cy, q.x - cx); });
+      var ar = area(pts); if (ar <= 0) continue;
+      var conv = true;
+      for (var i = 0; i < 4; i++) { var p0 = pts[i], p1 = pts[(i + 1) % 4], p2 = pts[(i + 2) % 4]; if ((p1.x - p0.x) * (p2.y - p1.y) - (p1.y - p0.y) * (p2.x - p1.x) <= 0) conv = false; }
+      if (!conv) continue;
+      var side = Math.sqrt(ar / (L.spanW * L.spanH)) * L.markerSize, msz = Math.sqrt(ns.reduce(function (s, v) { return s + v; }, 0) / 4);
+      if (msz / side < 0.45 || msz / side > 1.9) continue;
+      var e1 = dist(pts[0], pts[1]) + dist(pts[2], pts[3]), e2 = dist(pts[1], pts[2]) + dist(pts[3], pts[0]), rt = Math.min(e1, e2) / Math.max(e1, e2), rq = Math.min(R1, 1 / R1);
+      if (rt < rq * 0.7 || rt > rq * 1.4) continue;
+      quads.push({ ar: ar, pts: pts });
+    }
+    if (!quads.length) return { ok: false, reason: '找不到四個角的黑色方塊' };
+    quads.sort(function (a, b) { return b.ar - a.ar; });
+    if (quads[0].ar < w * h * 0.03) return { ok: false, reason: '答案卡太小，請靠近一點拍' };
+    for (var qi = 0; qi < Math.min(quads.length, 600); qi++) {
+    var best = quads[qi];
+    var cand = [];
+    for (var s = 0; s < 4; s++) {
+      var q = [0, 1, 2, 3].map(function (k) { return best.pts[(s + k) % 4]; });
+      var hor = dist(q[0], q[1]) + dist(q[2], q[3]), ver = dist(q[1], q[2]) + dist(q[3], q[0]);
+      var ratio = ver / hor, R0 = L.spanH / L.spanW; if (ratio < R0 * 0.7 || ratio > R0 * 1.4) continue;
+      var H = homography(L.markers, q.map(function (p) { return [p.x, p.y]; })); if (!H) continue;
+      var S = sampler(g, w, h, H);
+      var wr = L.whiteRefs.map(function (p) { return S(p[0], p[1], 1.0); }).sort(function (x, y) { return x - y; });
+      var white = wr[Math.floor(wr.length * 0.6)];
+      var black = L.markers.reduce(function (t, p) { return t + S(p[0], p[1], L.markerSize * 0.25); }, 0) / 4;
+      if (white - black < 30) continue;
+      var by = L.bar.y + L.bar.h / 2, br = L.bar.h * 0.3;
+      var bar = S(L.bar.x + L.bar.w * 0.3, by, br) + S(L.bar.x + L.bar.w * 0.7, by, br);
+      var barFill = (white - bar / 2) / (white - black);
+      cand.push({ H: H, white: white, black: black, barFill: barFill, quad: q });
+    }
+    cand.sort(function (a, b) { return b.barFill - a.barFill; });
+    if (!cand.length || cand[0].barFill < 0.5) continue;
+    var r = cand[0]; r.ok = true;
+    if (!Card.verify || Card.verify(g, w, h, r.H)) return r;
+    first = first || r;
+    }
+    return first || { ok: false, reason: '無法判斷答案卡方向，請把答案卡四個角都拍進來' };
+  }
+
+  function pick(f, TH) {
+    var o = f.map(function (v, i) { return [v, i]; }).sort(function (a, b) { return b[0] - a[0]; });
+    if (o[0][0] < TH) return -1;
+    if (o[1][0] >= TH && o[1][0] > o[0][0] * 0.62) return -2;
+    return o[0][1];
+  }
+
+  function read(g, w, h) {
+    var loc = locate(g, w, h);
+    if (!loc.ok) return loc;
+    var S = sampler(g, w, h, loc.H), rng = loc.white - loc.black;
+    function fillAt(p, r) { return Math.max(0, Math.min(1, (loc.white - S(p[0], p[1], r)) / rng)); }
+    // 用每題圓圈之間的白紙當「局部白色」，抵消光線不均（一邊亮一邊暗）
+    function localFill(pts, r, gapR) {
+      var wl = [];
+      for (var i = 0; i + 1 < pts.length; i++) wl.push(S((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2, gapR));
+      wl.sort(function (a, b) { return b - a; });
+      var wloc = Math.max(wl[Math.min(1, wl.length - 1)], loc.black + 30), rr = Math.max(20, wloc - loc.black);
+      return pts.map(function (p) { return Math.max(0, Math.min(1, (wloc - S(p[0], p[1], r)) / rr)); });
+    }
+    var answers = [], fills = [], all = [];
+    for (var q = 0; q < L.N; q++) {
+      var f = localFill([0, 1, 2, 3].map(function (k) { return Card.qPos(q, k); }), L.qR * 0.62, 0.6);
+      fills.push(f); all.push.apply(all, f);
+    }
+    // 依這張卡空白圓圈的底色自動調整門檻，淺色鉛筆也讀得到
+    all.sort(function (a, b) { return a - b; });
+    var base = all[Math.floor(all.length * 0.4)];
+    var TH = Math.max(0.2, Math.min(0.35, base + 0.14));
+    fills.forEach(function (f) { var k = pick(f, TH); answers.push(k >= 0 ? L.OPTS[k] : k === -2 ? '*' : ''); });
+    var digits = [], seatOk = true, seatFills = [];
+    for (var c = 0; c < 2; c++) {
+      var sp = []; for (var d = 0; d < 10; d++) sp.push(Card.seatPos(c, d));
+      var f2 = localFill(sp, L.seatR * 0.62, 0.45);
+      seatFills.push(f2);
+      var dd = pick(f2, TH); if (dd < 0) seatOk = false; digits.push(dd);
+    }
+    return { ok: true, th: TH, base: base, H: loc.H, quad: loc.quad, answers: answers, fills: fills, seatFills: seatFills,
+      seat: seatOk ? digits[0] * 10 + digits[1] : null, seatErr: seatOk ? '' : (digits.indexOf(-2) >= 0 ? '座號畫了兩個以上' : '座號沒有畫') };
+  }
+
+  return { findMarkers: findMarkers, read: read, toGray: toGray, mapPt: mapPt, locate: locate };
+}, OMRReader = makeReader(OMRCard);
+</script><script>{const O='ABCD',$=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),PAPERS=[{"id": "101", "n": 20}, {"id": "102", "n": 15}, {"id": "103", "n": 20}, {"id": "104", "n": 20}, {"id": "105", "n": 16}, {"id": "106", "n": 15}, {"id": "107", "n": 15}, {"id": "108", "n": 14}, {"id": "109", "n": 20}, {"id": "110", "n": 20}, {"id": "111", "n": 15}, {"id": "112", "n": 15}, {"id": "113", "n": 10}],P=i=>PAPERS.find(p=>p.id===i);
+/* 答案卡：定位點和圓圈位置和手機讀卡機相同，原本座號的位置改印考卷編號方格：14 格編號、6 格檢查碼，讀錯會被擋下 */
+const no=p=>p.id.padStart(4,'0'),bits=n=>[...n.toString(2).padStart(14,'0'),...(n%61).toString(2).padStart(6,'0')];
+const C=OMRCard,L=C.L;
+/* 考卷上的橫條答案卡：186 × 50 mm，最多 20 題。放大縮小都讀得到，長寬比例要保持 */
+const B=(()=>{const L={W:186,H:50,markers:[[4,4],[182,4],[182,46],[4,46]],markerSize:5.5,bar:{x:10,y:2.2,w:10,h:3.6},seatR:1.4,qR:2,whiteRefs:[],N:20,OPTS:[...O],spanW:178,spanH:42,dx:4.6,cell:1.5};
+ for(const x of[48,91,134,174])for(let i=0;i<5;i++)L.whiteRefs.push([x,17+i*6]);
+ return{L,qPos:(q,k)=>[19+43*(q/5|0)+k*7.2,17+q%5*6],seatPos:(c,d)=>[62+(c*10+d)*4.6,4]}})(),RB=makeReader(B);B.verify=(g,w,h,H)=>readCode(g,w,h,H,B);C.verify=(g,w,h,H)=>readCode(g,w,h,H,C);
+function stripSvg(p,fill){const L=B.L,o=[],T=(x,y,s,t,e='')=>o.push(`<text x="${x}" y="${y}" font-size="${s}" fill="#222" ${e}>${E(t)}</text>`),R=(x,y,w,h,e)=>o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${e}/>`),K=(c,r,e)=>o.push(`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" ${e}/>`),m=L.markerSize/2;
+ R(0,0,L.W,L.H,'fill="#fff"');L.markers.forEach(c=>R(c[0]-m,c[1]-m,2*m,2*m,'fill="#000"'));R(L.bar.x,L.bar.y,L.bar.w,L.bar.h,'fill="#000"');
+ T(23,5.5,4,'答案卡','font-weight="700"');T(38,5.4,3.6,'編號 '+no(p),'font-weight="700"');
+ bits(+p.id).forEach((b,i)=>{const q=B.seatPos(i/10|0,i%10);R(q[0]-L.cell,q[1]-L.cell,2*L.cell,2*L.cell,b==='1'?'fill="#000"':'fill="none" stroke="#999" stroke-width=".2"')});
+ T(10,11.6,2.6,'用 2B 鉛筆或深色筆把圓圈塗滿，每題畫一個。上面的方格不要塗寫，四個角的黑色方塊不要遮住。');
+ p.Q.forEach((_,q)=>{const c=B.qPos(q,0);T(c[0]-3.6,c[1]+1,3,q+1,'text-anchor="end" font-weight="700"');for(let k=0;k<4;k++){const z=B.qPos(q,k);K(z,L.qR,'fill="none" stroke="#555" stroke-width=".22"');T(z[0],z[1]+.85,2.3,O[k],'text-anchor="middle" style="fill:#a0a0a0"');if(fill&&fill[q]===O[k])K(z,L.qR*.88,'fill="#333"')}});
+ return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L.W} ${L.H}" width="${L.W}mm" height="${L.H}mm" font-family="'Noto Sans TC','Noto Sans CJK TC','PingFang TC','Microsoft JhengHei',sans-serif">${o.join('')}</svg>`}
+function readCode(g,w,h,H,C){const L=C.L,dx=(L.dx||6)/2,cr=(L.cell||2.1)*.6,ms=L.markerSize/2;const at=(x,y,r)=>{let s=0,n=0;for(let a=-r;a<=r+.01;a+=r/3)for(let b=-r;b<=r+.01;b+=r/3){const p=OMRReader.mapPt(H,x+a,y+b),X=Math.round(p[0]),Y=Math.round(p[1]);if(X>=0&&Y>=0&&X<w&&Y<h){s+=g[Y*w+X];n++}}return n?s/n:255};
+ let miss=0;const edge=(x,y,ux,uy,d)=>{if(at(x+ux*(d-.8),y+uy*(d-.8),.3)>at(x+ux*(d+.8),y+uy*(d+.8),.3)*.72)miss++};
+ for(const c of L.markers)for(const u of[[1,0],[-1,0],[0,1],[0,-1]])edge(c[0],c[1],...u,ms);
+ for(const u of[[1,0],[-1,0]])edge(L.bar.x+L.bar.w/2,L.bar.y+L.bar.h/2,...u,L.bar.w/2);
+ if(miss>4)return null;
+ const blk=L.markers.reduce((t,c)=>t+at(c[0],c[1],1.8),0)/4;
+ for(const bow of[0,-1,1,-2,2,-3,3]){let b='';for(let i=0;i<20;i++){const q=[...C.seatPos(i/10|0,i%10)],t=q[0]/L.W;q[1]+=bow*4*t*(1-t);const wh=Math.max(at(q[0]-dx,q[1],.3),at(q[0]+dx,q[1],.3));b+=at(q[0],q[1],cr)<(wh+blk)/2?1:0}
+ const n=parseInt(b.slice(0,14),2);if(n&&n%61===parseInt(b.slice(14),2)&&(!bow||P(b2id(n)))){readCode.bow=bow;return n}}return null}
+const b2id=n=>String(n).padStart(2,'0');
+/* 紙彎或鏡頭變形時，圓圈會偏離四個角推算的位置：每 5 題一組，用印好的圓圈重新對位再讀 */
+const ANG=[...Array(16)].map((_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)]);
+function fine(g,w,h,H,C,n,bow){const L=C.L,px=(x,y)=>{const p=OMRReader.mapPt(H,x,y),X=p[0]|0,Y=p[1]|0,a=p[0]-X,b=p[1]-Y,i=Y*w+X;return X<0||Y<0||X>=w-1||Y>=h-1?255:(g[i]*(1-a)+g[i+1]*a)*(1-b)+(g[i+w]*(1-a)+g[i+w+1]*a)*b};
+ const disc=(x,y,R)=>{let s=0,k=0;for(let a=-R;a<=R+.01;a+=R/3)for(let b=-R;b<=R+.01;b+=R/3)if(a*a+b*b<=R*R+.01){s+=px(x+a,y+b);k++}return s/k};
+ const blk=L.markers.reduce((t,c)=>t+disc(c[0],c[1],1.5),0)/4,ring=(x,y)=>{let i=0,o=0;for(const[c,s]of ANG){i+=px(x+c*L.qR,y+s*L.qR);o+=px(x+c*(L.qR+.65),y+s*(L.qR+.65))}return(o-i)/Math.max(400,o-16*blk)};
+ const cell=(qs,dx,dy)=>qs.map(q=>[0,1,2,3].map(k=>{const c=C.qPos(q,k);return Math.min(.35,ring(c[0]+dx,c[1]+dy))})),avg=v=>v.reduce((a,b)=>a+b,0)/v.length;
+ const score=(qs,dx,dy)=>{const v=cell(qs,dx,dy).flat().sort((a,b)=>a-b),m=Math.ceil(v.length*.8);return avg(v.slice(0,m))};
+ const srch=(qs,x0,y0,R,st)=>{let b=[-9,x0,y0];for(let a=-R;a<=R+.01;a+=st)for(let c=-R;c<=R+.01;c+=st){const v=score(qs,x0+a,y0+c);if(v>b[0])b=[v,x0+a,y0+c]}return b};
+ /* 每一列各自對位；再看上下多一列、左右多一欄有沒有圓圈。整組偏了一格，就會一邊落空、另一邊多出一列 */
+ const wq=[],fl=[],lost=[],sc=[],off=[];for(let s=0;s<n;s+=5){const qs=[];for(let q=s;q<Math.min(n,s+5);q++)qs.push(q);const cx=C.qPos(s,1)[0]/L.W;let b=srch(qs,0,bow*4*cx*(1-cx),2.8,.4);b=srch(qs,b[1],b[2],.3,.1);
+  const fit=qs.map(q=>{let c=srch([q],b[1],b[2],1.2,.3);return srch([q],c[1],c[2],.2,.1)}),has=(x,y)=>{const r=Math.min(.35,ring(x,y));if(r>=.2)return r;let o=0;for(const[c,z]of ANG)o+=px(x+c*(L.qR+.65),y+z*(L.qR+.65));o/=16;return(o-disc(x,y,1.2))/Math.max(25,o-blk)>.42?.2:r},row=(q,c,dx,dy)=>[0,1,2,3].map(k=>{const z=C.qPos(q,k);let v=-1;for(const a of[0,-.35,.35,-.7,.7])for(const e of[0,-.35,.35]){v=Math.max(v,has(z[0]+c[1]+dx+a,z[1]+c[2]+dy+e));if(v>.18)return v}return v}),V=qs.map((q,i)=>row(q,fit[i],0,0)),m=qs.length-1;
+  const best=(q,c,x,y)=>{let v=-1;for(const a of[-.8,-.4,0,.4,.8])for(const e of[-.8,-.4,0,.4,.8])v=Math.max(v,avg(row(q,c,x+a,y+e)));return v};
+  const col=(k,x)=>{let v=-1;for(const a of[-.8,-.4,0,.4,.8])for(const e of[-.4,0,.4])v=Math.max(v,avg(qs.map((q,i)=>{const z=C.qPos(q,k);return has(z[0]+fit[i][1]+x+a,z[1]+fit[i][2]+e)})));return v};
+  const R=V.map(avg),K=[0,1,2,3].map(k=>avg(V.map(r=>r[k]))),low=Math.min(...R,...K),ex=[best(qs[0],fit[0],0,-6),best(qs[m],fit[m],0,6),col(0,-7.2),col(3,7.2)];sc.push(b[0]);off.push([b[1],b[2]]);
+  const bad=((z,y)=>low<.06||low<.42*z||Math.max(ex[1],ex[3])>.55*low||y)((v=>v[v.length>>1])([...R,...K].sort((a,b)=>a-b)),fit.some((z,i)=>i&&(Math.abs(z[2]-fit[i-1][2])>1.2||Math.abs(z[1]-fit[i-1][1])>1.2)));
+  for(const[i,q]of qs.entries()){const c=fit[i];if(bad)lost.push(q);const P=[0,1,2,3].map(k=>{const z=C.qPos(q,k);return[z[0]+c[1],z[1]+c[2]]}),d=(P[1][0]-P[0][0])/2,ws=[-d,d,3*d,5*d,7*d].map(e=>disc(P[0][0]+e,P[0][1],.5)).sort((a,b)=>b-a),wh=Math.max(ws[1],blk+25);wq.push([q,P,wh]);fl.push(P.map(z=>Math.max(0,Math.min(1,(wh-disc(z[0],z[1],L.qR*.6))/(wh-blk)))))}}
+ /* 相鄰兩組的偏移差太多，表示紙鼓起來了，不猜 */
+ for(let i=1;i<off.length;i++)if(Math.hypot(off[i][0]-off[i-1][0],off[i][1]-off[i-1][1])>4)for(let q=(i-1)*5;q<Math.min(n,i*5+5);q++)if(!lost.includes(q))lost.push(q);
+ lost.sort((a,b)=>a-b);
+ const all=fl.flat().sort((a,b)=>a-b),TH=Math.max(.2,Math.min(.35,all[Math.floor(all.length*.4)]+.14));
+ const out=fl.map(f=>{const o=f.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);return o[0][0]<TH?'':o[1][0]>=TH&&o[1][0]>o[0][0]*.62?'*':O[o[0][1]]});
+ /* 讀到空白，附近卻有塗黑的痕跡：表示沒有對準，請他重拍 */
+ for(const[q,P,wh]of wq)if(out[q]===''&&!lost.includes(q)){let m=0;for(let x=P[0][0]-3.4;x<=P[3][0]+3.4;x+=.6)for(const y of[-2.8,-1.9,-1,0,1,1.9,2.8])m=Math.max(m,(wh-disc(x,P[0][1]+y,1))/(wh-blk));if(m>.45)lost.push(q)}
+ lost.sort((a,b)=>a-b);return{sc,lost,a:out}}
+/* 即時讀取：打開鏡頭，邊看邊教。讀到一樣的結果三次才算數。openLive({done,fail,photo}) */
+const CORN=['左上角','右上角','右下角','左下角'],LV={on:false};
+const FX=.05,FW=.9,FY=.40;                       /* 框的位置：左邊、寬度、中心高度（以畫面寬度為 1） */
+const gdPt=i=>{const m=B.L.markers[i],k=FW/B.L.W;return[FX+m[0]*k,FY*1.25+(m[1]-25)*k]};
+function openLive(o){if(LV.on)return;const el=document.createElement('div');el.id='live';el.setAttribute('role','dialog');el.setAttribute('aria-label','拍答案卡');
+ el.innerHTML=`<p id="lvm" role="status" aria-live="polite">正在打開相機</p><div id="lvb"><video playsinline muted autoplay></video><canvas></canvas></div><div id="lvf"><button data-l="x">取消</button>${o.photo?'<button data-l="p">改用拍照</button>':''}</div>`;
+ document.body.append(el);document.documentElement.style.overflow='hidden';
+ const V=el.querySelector('video'),C2=el.querySelector('canvas'),M=el.querySelector('#lvm'),w=document.createElement('canvas'),wx=w.getContext('2d',{willReadFrequently:true});
+ const L={on:true,t0:0,n:0,ms:0,same:0,key:'',last:null,msg:'',cand:'',cn:0,mt:0,far:0,hints:{}};Object.assign(LV,{on:true});let st=null,tm=0,ac=null;
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume?.()}catch{}
+ const beep=()=>{navigator.vibrate?.(90);try{const a=ac.createOscillator(),g=ac.createGain();a.frequency.value=1175;g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.25);a.connect(g).connect(ac.destination);a.start();a.stop(ac.currentTime+.26)}catch{}};
+ const close=()=>{if(!L.on)return;L.on=false;LV.on=false;clearTimeout(tm);st?.getTracks().forEach(t=>t.stop());V.srcObject=null;el.remove();document.documentElement.style.overflow='';document.removeEventListener('visibilitychange',vis,true);setTimeout(()=>ac?.close?.().catch(()=>{}),600)};
+ const info=()=>({sec:L.t0?(Date.now()-L.t0)/1000:0,n:L.n,ms:L.n?L.ms/L.n:0,vw:V.videoWidth,vh:V.videoHeight,hints:L.hints});
+ const vis=()=>{if(document.hidden){const i=info();close();o.fail('hide',i)}};document.addEventListener('visibilitychange',vis,true);
+ el.onclick=e=>{const k=e.target.dataset?.l;if(!k)return;const i=info();if(k==='p')o.photo(i);close();if(k==='x')o.fail('cancel',i)};
+ /* 提醒要連續看到兩次才換，避免字一直跳 */
+ const say=(t,kind='')=>{const now=Date.now();if(t===L.msg)return void(L.cn=0);if(t!==L.cand){L.cand=t;L.cn=0}if(++L.cn<2&&kind!=='ok'||now-L.mt<700&&kind!=='ok')return;L.msg=t;L.mt=now;L.cn=0;L.hints[t]=(L.hints[t]||0)+1;M.textContent=t.length>12?t.replace('，','，\n'):t;M.className=kind};
+ function paint(W,H,on,r,bad){const s=C2,k=devicePixelRatio>1?2:1,cw=C2.clientWidth*k|0,ch=C2.clientHeight*k|0;if(s.width!==cw){s.width=cw;s.height=ch}const x=s.getContext('2d'),z=cw/W;x.clearRect(0,0,cw,ch);
+  const G='#3ddc84',Y='#ffd23f',top=FY*1.25*cw-FW*cw*25/186,hh=FW*cw*50/186;x.fillStyle='#0a0d1480';x.fillRect(0,0,cw,top-6*k);x.fillRect(0,top+hh+6*k,cw,ch);
+  if(r){for(const q of bad||[]){const P=[[q[0],q[1]],[q[2],q[1]],[q[2],q[3]],[q[0],q[3]]].map(p=>OMRReader.mapPt(r.H,...p));x.beginPath();P.forEach((p,i)=>x[i?'lineTo':'moveTo'](p[0]*z,p[1]*z));x.closePath();x.fillStyle='#ffd23f55';x.fill();x.strokeStyle=Y;x.lineWidth=2.5*k;x.stroke()}
+   x.strokeStyle=G;x.lineWidth=4*k;for(const c of B.L.markers){x.beginPath();[[-4,-4],[4,-4],[4,4],[-4,4]].forEach((d,i)=>{const p=OMRReader.mapPt(r.H,c[0]+d[0],c[1]+d[1]);x[i?'lineTo':'moveTo'](p[0]*z,p[1]*z)});x.closePath();x.stroke()}}
+  else for(let i=0;i<4;i++){const c=gdPt(i),d=13*k,sx=i===0||i===3?1:-1,sy=i<2?1:-1,X=c[0]*cw-sx*d,Yy=c[1]*cw-sy*d;x.strokeStyle=on[i]?G:'#fff';x.lineWidth=(on[i]?6:4)*k;x.lineCap='round';x.beginPath();x.moveTo(X,Yy+sy*26*k);x.lineTo(X,Yy);x.lineTo(X+sx*26*k,Yy);x.stroke()}}
+ function step(){const vw=V.videoWidth,vh=V.videoHeight;if(!vw)return;let sw=vw,sh=vw*1.25;if(sh>vh){sh=vh;sw=vh/1.25}const W=Math.min(1080,Math.round(sw)),H=Math.round(W*1.25);if(w.width!==W){w.width=W;w.height=H}
+  wx.drawImage(V,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,W,H);const g=OMRReader.toGray(wx.getImageData(0,0,W,H).data,W,H),r=RB.read(g,W,H);
+  /* 四個黑色方塊都要真的是方塊，湊巧排成的不算 */
+  if(r.ok){const z=(x,y)=>{const p=OMRReader.mapPt(r.H,x,y);return g[(p[1]|0)*W+(p[0]|0)]??255};let bad=0;for(const c of B.L.markers){const k=z(...c);let t=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(z(c[0]+a*1.6,c[1]+b*1.6)>z(c[0]+a*4.1,c[1]+b*4.1)-Math.max(12,(z(c[0]+a*4.1,c[1]+b*4.1)-k)*.4))t++;if(t>1)bad++}for(let i=0;i<4;i++){const q=r.quad,p=q[i],a=q[(i+1)%4],b=q[(i+3)%4],u=[a.x-p.x,a.y-p.y],v=[b.x-p.x,b.y-p.y];if(Math.abs(u[0]*v[0]+u[1]*v[1])>.3*Math.hypot(...u)*Math.hypot(...v))bad++}if(bad)r.ok=false}
+  if(!r.ok){L.same=0;L.last=null;L.far++;const c=OMRReader.findMarkers(g,W,H),on=[0,1,2,3].map(i=>{const p=gdPt(i);return c.some(q=>Math.hypot(q.x/W-p[0],q.y/W-p[1])<.085)}),n=on.filter(Boolean).length;paint(W,H,on);
+   say(n===3?`${CORN[on.indexOf(false)]}的黑色方塊沒有看到，手指不要遮住`:n>=2?'答案卡放進框裡，四個黑色方塊都要看得到':L.far>12&&n<2?'再靠近一點，讓答案卡跟框一樣大':'把答案卡放進框裡');return}
+  L.far=0;const Q=r.quad,wd=Math.hypot(Q[1].x-Q[0].x,Q[1].y-Q[0].y)/W,mv=L.last?Math.max(...Q.map((p,i)=>Math.hypot(p.x-L.last[i].x,p.y-L.last[i].y)))/W:0;L.last=Q;
+  const at=(x,y)=>{const p=OMRReader.mapPt(r.H,x,y),i=(p[1]|0)*W+(p[0]|0);return g[i]??255},med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+  const wh=med(B.L.whiteRefs.map(p=>at(...p))),bk=med(B.L.markers.map(p=>at(...p)));
+  /* 模糊：黑色方塊的邊緣要夠清楚 */
+  let e=0;for(const c of B.L.markers)for(const s of[-1,1])for(const d of[-1,0,1]){const a=[];for(let u=-1.4;u<=1.4;u+=.2)a.push(at(c[0]+s*(2.75+u),c[1]+d));let m=0;for(let i=2;i<a.length;i++)m=Math.max(m,a[i]-a[i-2]);e+=m/Math.max(30,wh-bk)}const sharp=e/24;L.sharp=sharp;
+  const why=(t,bad)=>{L.same=0;paint(W,H,[1,1,1,1],r,bad);say(t)};
+  if(mv>.03)return why('拿穩，先不要動');if(wh<75)return why('太暗了，請到亮一點的地方');
+  const no=readCode(g,W,H,r.H,B);if(!no)return why(wd<.6?'再靠近一點，讓答案卡跟框一樣大':sharp<.42?'畫面有點模糊，拿遠一點再慢慢靠近':'把答案卡壓平，上面的方格要看得到');
+  const n=o.count(no);if(!n)return why('這張考卷不在名單裡');
+  const f=fine(g,W,H,r.H,B,n,readCode.bow||0);
+  if(f.lost.length){const G5=[...new Set(f.lost.map(q=>q/5|0))],box=c=>[8+43*c,13.5,42.5+43*c,17+Math.min(5,n-c*5)*6-2.5],ink=c=>{const b=box(c);let s=0,k=0;for(let x=b[0]+3;x<b[2]-1;x+=.6)for(let y=b[1]+1;y<b[3]-1;y+=.6){k++;if(at(x,y)<wh-(wh-bk)*.12)s++}return s/k},all=[...Array(Math.ceil(n/5))].map((_,c)=>ink(c)),gl=G5.some(c=>all[c]<.4*Math.max(...all));
+   return why(wd<.55?'再靠近一點，讓答案卡跟框一樣大':sharp<.42?'畫面有點模糊，拿遠一點再慢慢靠近':gl?'黃色框這裡反光，換個角度':G5.length*5>=n&&n>5?'答案卡不夠平，請壓平':'黃色框這裡不夠平，請壓平',G5.map(box))}
+  if(f.a.filter(x=>x==='*').length>2)return why('有幾題看不清楚，請到亮一點的地方');
+  const key=no+'|'+f.a.join(',');L.same=key===L.key?L.same+1:1;L.key=key;paint(W,H,[1,1,1,1],r);say('很好，不要動','ok');if(L.same<3)return;
+  const P=[[-3,-3],[189,-3],[189,53],[-3,53]].map(p=>OMRReader.mapPt(r.H,...p)),x0=Math.max(0,Math.min(...P.map(p=>p[0]))),y0=Math.max(0,Math.min(...P.map(p=>p[1]))),x1=Math.min(W,Math.max(...P.map(p=>p[0]))),y1=Math.min(H,Math.max(...P.map(p=>p[1]))),c=document.createElement('canvas');c.width=Math.min(1000,x1-x0);c.height=c.width*(y1-y0)/(x1-x0);c.getContext('2d').drawImage(w,x0,y0,x1-x0,y1-y0,0,0,c.width,c.height);
+  const res={no,a:f.a,img:c.toDataURL('image/jpeg',.72),full:()=>w.toDataURL('image/jpeg',.9)},i=info();beep();M.textContent='讀到了';M.className='ok';clearTimeout(tm);L.fin=true;tm=setTimeout(()=>{close();o.done(res,i)},450)}
+ const loop=()=>{if(!L.on||L.fin)return;const t=performance.now();try{step()}catch(e){console.warn(e)}const d=performance.now()-t;L.ms+=d;L.n++;if(!L.fin&&L.on)tm=setTimeout(loop,Math.max(30,110-d));
+  if(L.t0&&Date.now()-L.t0>20000)el.classList.add('slow')};
+ (async()=>{try{if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error('no'),{name:'NoCamera'});const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(!L.on)return s.getTracks().forEach(t=>t.stop());st=s;const tr=s.getVideoTracks()[0];tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});V.srcObject=s;await V.play();L.t0=Date.now();M.textContent=L.msg='把答案卡放進框裡';loop()}
+  catch(e){console.warn(e);const i={...info(),err:e.name};if(!L.on)return;close();o.fail(e.name==='NotAllowedError'?'deny':'nocam',i)}})();
+}
+/* 測試版：只讀卡，不登入、不存資料、不傳給老師 */
+const $a=$('app'),R=[];let view='home',res=null,rec=null,msg='';
+const ua=()=>{const u=navigator.userAgent;return(/iPhone|iPad/.test(u)?'iPhone ':/Android/.test(u)?'Android ':'電腦 ')+(u.match(/OS (\d+_\d+)/)?.[1].replace('_','.')||u.match(/Android (\d+)/)?.[1]||'')+(/CriOS|Chrome/.test(u)?' Chrome':/Safari/.test(u)?' Safari':'')};
+const sec=x=>x.toFixed(1)+' 秒';
+const log=()=>`即時讀卡測試紀錄（${ua().trim()}）\n`+R.map((r,i)=>`第 ${i+1} 次：${r.no?`${r.no}，${sec(r.i.sec)}${r.bad?'，有讀錯':''}`:`沒有讀到，${sec(r.i.sec)}${r.i.err?'，'+r.i.err:''}`}，畫面 ${r.i.vw}×${r.i.vh}，每次 ${Math.round(r.i.ms)} 毫秒${Object.keys(r.i.hints).length?`，提醒：${Object.keys(r.i.hints).join('、')}`:''}`).join('\n');
+const HELP=`<svg viewBox="0 0 120 196" role="img" aria-label="示範圖：手機直拿，答案卡放進畫面的框裡" width="104"><rect x="2" y="2" width="116" height="192" rx="14" fill="#141a2e"/><rect x="8" y="34" width="104" height="122" fill="#8a7a66"/><path d="M8 62H112V156H8Z" fill="#fff"/><g fill="#141a2e"><rect x="15" y="70" width="5" height="5"/><rect x="100" y="70" width="5" height="5"/><rect x="15" y="92" width="5" height="5"/><rect x="100" y="92" width="5" height="5"/></g>${[0,1,2,3].map(c=>[0,1,2].map(r=>[0,1,2,3].map(k=>`<circle cx="${26+c*19+k*4}" cy="${77+r*6}" r="1.5" fill="${(c+r)%4===k?'#333':'none'}" stroke="#777" stroke-width=".5"/>`).join('')).join('')).join('')}<g fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"><path d="M11 75V66H20M100 66H109V75M109 92V101H100M20 101H11V92"/></g><rect x="22" y="13" width="76" height="13" rx="6.5" fill="#3ddc84"/><text x="60" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#141a2e">很好，不要動</text><g fill="#c3cad9"><rect x="16" y="112" width="70" height="3"/><rect x="16" y="122" width="82" height="3"/><rect x="16" y="132" width="60" height="3"/><rect x="16" y="142" width="76" height="3"/></g></svg>`;
+function draw(){let h='';
+ if(view==='home')h=`<div class="hd"><h1>即時讀卡測試</h1><p>只測試讀卡，不會存下來，也不會傳給老師</p></div><div class="pt">${msg?`<div class="card"><p class="err" role="alert">${msg}</p></div>`:''}
+ <div class="card" style="grid-template-columns:104px minmax(0,1fr);align-items:center;gap:16px">${HELP}<div style="display:grid;gap:8px"><h3>手機直拿，<br>答案卡放進框裡</h3><p><b>把答案卡壓平，手指不要遮到四個黑色方塊。</b></p><p>不用按快門，讀到會自己完成。</p></div></div>
+ <button class="pri go" data-a="go">拍答案卡</button><p class="mut">第一次會問能不能使用相機，請按「允許」。</p>${recs()}</div>`;
+ if(view==='ok')h=`<div class="hd"><h1>讀到了</h1><p>考卷編號 ${res.no}，花了 ${sec(res.i.sec)}</p></div><div class="pt"><div class="card"><img src="${res.img}" alt="讀到的答案卡" style="width:100%;border-radius:10px;display:block"><h2>請對一下，跟紙上畫的一樣嗎？</h2><div class="ag">${res.a.map((x,i)=>`<div class="${x&&x!=='*'?'':'z'}"><small>${i+1}</small>${x==='*'?'不清楚':x||'空白'}</div>`).join('')}</div></div>
+ <button class="pri go" data-a="go">一樣，再拍一張</button><button data-a="bad">${res.bad?'已記下來，照片也存好了':'有讀錯，把這張照片存下來'}</button><button data-a="home">回首頁看紀錄</button></div>`;
+ $a.innerHTML=h;scrollTo(0,0)}
+const recs=()=>R.length?`<div class="card"><h2>測試紀錄</h2><ul class="ls">${R.map((r,i)=>`<li style="grid-template-columns:minmax(0,1fr) auto"><span>第 ${i+1} 次　${r.no?'編號 '+r.no:'沒有讀到'}${r.bad?'，有讀錯':''}</span><b>${sec(r.i.sec)}</b></li>`).join('')}</ul><button data-a="cp">複製紀錄，傳給老師</button></div>`:'';
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3000)};
+const go=()=>{msg='';openLive({count:n=>PAPERS.find(p=>+p.id===n)?.n,done:(r,i)=>{res={...r,no:String(r.no).padStart(4,'0'),i,png:r.full(),full:null};rec={no:res.no,i};R.push(rec);view='ok';draw()},
+ fail:(w,i)=>{if(w==='deny'||w==='nocam')msg=w==='deny'?'相機沒有打開，因為沒有按「允許」。請重新整理這一頁，再按一次「拍答案卡」，然後按「允許」。還是不行的話，請到手機設定，允許瀏覽器使用相機。':'這支手機的瀏覽器打不開相機。請改用 Safari 或 Chrome 打開這一頁。';R.push({i});view='home';draw()}})};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='go')go();if(a==='home'){view='home';draw()}
+ if(a==='bad'){res.bad=rec.bad=true;const l=document.createElement('a');l.href=res.png;l.download=`讀錯 ${res.no}.jpg`;l.click();draw()}
+ if(a==='cp')navigator.clipboard.writeText(log()).then(()=>toast('已複製，可以貼到對話裡。'),()=>toast('這個瀏覽器不能複製，請改用截圖。'))});
+draw();
+}</script></body></html>
